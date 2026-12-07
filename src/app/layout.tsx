@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
-import { AmbientCanvas } from "@/components/AmbientCanvas";
 import { AppNav } from "@/components/AppNav";
 import { AppFooter } from "@/components/AppFooter";
 import { FloatingStudyBar } from "@/components/FloatingStudyBar";
+import { ClickRipple } from "@/components/ui/ClickRipple";
 import { readWorkspace } from "@/lib/server";
 
 const inter = Inter({
@@ -46,12 +46,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${inter.variable} ${sora.variable} ${jetbrains.variable}`}>
       <body>
-        <AmbientCanvas />
         <div className="nav-fade" aria-hidden="true" />
         <AppNav name={name} />
         {children}
         <AppFooter />
         <FloatingStudyBar />
+        <ClickRipple />
       </body>
     </html>
   );

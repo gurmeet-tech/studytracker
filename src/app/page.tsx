@@ -166,15 +166,15 @@ export default async function DashboardPage() {
                 </div>
               </div>
 
-              <div className="stack" style={{ gap: 12, justifyContent: "space-between" }}>
-                <div className="card card-soft" style={{ padding: 20 }}>
+              <div className="stack" style={{ gap: 28, justifyContent: "space-between" }}>
+                <div className="card card-soft" style={{ padding: 24 }}>
                   <div className="between">
                     <span className="eyebrow">Countdown</span>
                     <Icon name="calendar" size={15} style={{ color: "var(--muted)" }} />
                   </div>
                   {daysLeft !== null && countdown ? (
                     <>
-                      <div className="row" style={{ alignItems: "baseline", gap: 8, marginTop: 8 }}>
+                      <div className="row" style={{ alignItems: "baseline", gap: 8, marginTop: 12 }}>
                         <span className="stat-value" style={{ fontSize: 64, lineHeight: 1 }}>
                           {daysLeft}
                         </span>
@@ -197,8 +197,8 @@ export default async function DashboardPage() {
                   )}
                 </div>
 
-                <div className="card card-soft" style={{ padding: 16 }}>
-                  <div className="grid-2" style={{ gap: 10 }}>
+                <div className="card card-soft" style={{ padding: 20 }}>
+                  <div className="grid-2" style={{ gap: 16 }}>
                     <div>
                       <div className="tiny muted">This week</div>
                       <div className="stat-value" style={{ fontSize: 22 }}>
