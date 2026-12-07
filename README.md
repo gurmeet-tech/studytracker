@@ -82,11 +82,11 @@ the public internet without adding authentication and a production database.
 ## Deploying to Vercel
 
 `vercel.json` declares the Next.js framework preset and build commands. The project builds on
-Vercel, but the JSON store writes to `data/db.json` on the local filesystem. Vercel's serverless
-filesystem is ephemeral, so this storage is not suitable for a real public deployment. Replace the
-JSON store with a persistent database (or point `STUDY_DB_PATH` at durable storage) and add
-authentication before using it with live study data. `data/*.json` is gitignored and must never be
-committed.
+Vercel, but the JSON store is local-first: on Vercel it falls back to an ephemeral `/tmp` file (or
+in-memory storage when the filesystem is read-only), so data will not persist across cold starts or
+instances. The deployed app will load and can be used as a demo, but replace the JSON store with a
+persistent database (or point `STUDY_DB_PATH` at durable storage) and add authentication before
+using it with live study data. `data/*.json` is gitignored and must never be committed.
 
 ## Project layout
 
