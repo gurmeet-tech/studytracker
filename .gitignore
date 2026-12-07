@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local persistence (single-user data must never be committed)
+data/*.json
+data/*.tmp
+
+# Test artefacts
+tests/.tmp/
+.vitest/
+
+.env
+.env.local
+.DS_Store
+Thumbs.db
