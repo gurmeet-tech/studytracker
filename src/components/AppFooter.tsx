@@ -16,6 +16,7 @@ const GROUPS = [
     links: [
       { href: "/timer", label: "Focus timer" },
       { href: "/exams", label: "Exams" },
+      { href: "/papers", label: "Solved papers" },
       { href: "/notes", label: "Notes" },
       { href: "/quiz", label: "Self-test" },
     ],

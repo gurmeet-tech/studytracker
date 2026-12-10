@@ -6,17 +6,20 @@ export type IconName =
   | "tasks"
   | "timer"
   | "exam"
+  | "papers"
   | "notes"
   | "chart"
   | "plan"
   | "quiz"
   | "settings"
   | "plus"
+  | "minus"
   | "trash"
   | "edit"
   | "check"
   | "close"
   | "menu"
+  | "chevron-down"
   | "arrow-right"
   | "arrow-up-right"
   | "flame"
@@ -68,6 +71,13 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M9 8h6M9 12h4" />
     </>
   ),
+  papers: (
+    <>
+      <path d="M6 3h8l4 4v14H6z" />
+      <path d="M14 3v4h4M9 11h6M9 15h4" />
+      <path d="m15 18 1.5 1.5 3-3" />
+    </>
+  ),
   notes: (
     <>
       <path d="M5 3h9l5 5v13H5z" />
@@ -99,6 +109,7 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
   trash: (
     <>
       <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
@@ -114,6 +125,7 @@ const paths: Record<IconName, React.ReactNode> = {
   check: <path d="m5 12 4 4L19 6" />,
   close: <path d="M18 6 6 18M6 6l12 12" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  "chevron-down": <path d="m6 9 6 6 6-6" />,
   "arrow-right": <path d="M5 12h14m-6-6 6 6-6 6" />,
   "arrow-up-right": <path d="M7 17 17 7M8 7h9v9" />,
   flame: (

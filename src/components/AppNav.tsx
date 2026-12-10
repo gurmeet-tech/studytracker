@@ -13,6 +13,7 @@ const LINKS: Array<{ href: string; label: string; icon: IconName }> = [
   { href: "/tasks", label: "Tasks", icon: "tasks" },
   { href: "/timer", label: "Timer", icon: "timer" },
   { href: "/exams", label: "Exams", icon: "exam" },
+  { href: "/papers", label: "Papers", icon: "papers" },
   { href: "/notes", label: "Notes", icon: "notes" },
   { href: "/analytics", label: "Analytics", icon: "chart" },
   { href: "/quiz", label: "Quiz", icon: "quiz" },
