@@ -8,17 +8,20 @@ import { useMutation } from "@/components/ui/useMutation";
 import { api } from "@/lib/client";
 import { formatDateKey, formatDuration } from "@/lib/dates";
 import type { PlanSuggestion, ScheduleBlock } from "@/lib/plan";
-import type { StudyLevel, Subject } from "@/lib/types";
+import type { Chapter, StudyLevel, Subject } from "@/lib/types";
+import { QuickPrep } from "./QuickPrep";
 
 interface PlanBoardProps {
   suggestions: PlanSuggestion[];
   schedule: ScheduleBlock[];
   subjects: Subject[];
+  chapters: Chapter[];
   targets: { totalMinutes: number; questionsTotal: number };
   today: string;
   level: StudyLevel;
   addedKeys: string[];
   plannedMinutes: number;
+  targetExamDate: string | null;
 }
 
 const LEVEL_COPY: Record<StudyLevel, { title: string; body: string }> = {
@@ -60,11 +63,13 @@ export function PlanBoard({
   suggestions,
   schedule,
   subjects,
+  chapters,
   targets,
   today,
   level,
   addedKeys,
   plannedMinutes,
+  targetExamDate,
 }: PlanBoardProps) {
   const { busy, error, run, success } = useMutation();
   const [adding, setAdding] = useState<string | null>(null);
@@ -121,6 +126,14 @@ export function PlanBoard({
 
       {error ? <div className="alert mt-md">{error}</div> : null}
       {success ? <div className="alert alert-success mt-md">{success}</div> : null}
+
+      <QuickPrep
+        subjects={subjects}
+        chapters={chapters}
+        today={today}
+        dailyMinutes={targets.totalMinutes}
+        targetExamDate={targetExamDate}
+      />
 
       <div className="grid-3 mt-lg">
         <div className="card">

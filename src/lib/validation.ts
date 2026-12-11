@@ -205,6 +205,10 @@ export const planAcceptSchema = z.object({
   dedupeKeys: z.array(z.string().min(1)).min(1, "Pick at least one suggestion").max(20),
 });
 
+export const quickPrepCreateSchema = z.object({
+  tasks: z.array(taskCreateSchema).min(1, "Pick at least one task").max(120),
+});
+
 export type SubjectCreateInput = z.infer<typeof subjectCreateSchema>;
 export type SubjectUpdateInput = z.infer<typeof subjectUpdateSchema>;
 export type ChapterCreateInput = z.infer<typeof chapterCreateSchema>;

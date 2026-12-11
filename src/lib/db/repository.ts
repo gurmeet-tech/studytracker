@@ -339,6 +339,28 @@ export function createTask(db: Database, input: TaskCreateInput, options: Create
   return task;
 }
 
+export function createQuickPrepTasks(
+  db: Database,
+  inputs: TaskCreateInput[],
+): { created: Task[]; skipped: number } {
+  const created: Task[] = [];
+  let skipped = 0;
+
+  for (const input of inputs) {
+    try {
+      created.push(createTask(db, input, { source: "plan" }));
+    } catch (error) {
+      if (error instanceof ConflictError) {
+        skipped += 1;
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  return { created, skipped };
+}
+
 export function updateTask(db: Database, id: string, input: TaskUpdateInput): Task {
   const task = findTask(db, id);
   const nextSubjectId = input.subjectId !== undefined ? input.subjectId : task.subjectId;

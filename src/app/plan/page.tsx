@@ -25,11 +25,13 @@ export default async function PlanPage() {
           suggestions={suggestions}
           schedule={schedule}
           subjects={db.subjects}
+          chapters={db.chapters}
           targets={db.profile.dailyTargets}
           today={today}
           level={db.profile.level}
           addedKeys={addedKeys}
           plannedMinutes={totalPlannedMinutes(suggestions)}
+          targetExamDate={db.profile.targetExamDate}
         />
       </div>
     </main>
