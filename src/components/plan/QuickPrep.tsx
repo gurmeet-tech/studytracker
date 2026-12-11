@@ -354,7 +354,7 @@ export function QuickPrep({
                           />
                           <span
                             className={styles.taskMark}
-                            style={{ background: subject?.color ?? "var(--primary)" }}
+                            style={{ background: subject?.color ?? "var(--accent-blue)" }}
                             aria-hidden="true"
                           />
                           <span className={styles.taskBody}>
