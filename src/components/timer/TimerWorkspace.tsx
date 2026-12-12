@@ -27,6 +27,8 @@ interface TimerWorkspaceProps {
   todayQuestions: number;
   targetMinutes: number;
   targetQuestions: number;
+  initialSubjectId?: string;
+  initialChapterId?: string;
 }
 
 export function TimerWorkspace({
@@ -38,13 +40,24 @@ export function TimerWorkspace({
   todayQuestions,
   targetMinutes,
   targetQuestions,
+  initialSubjectId,
+  initialChapterId,
 }: TimerWorkspaceProps) {
   const router = useRouter();
+  const initialSubject =
+    subjects.find((subject) => subject.id === initialSubjectId)?.id ?? subjects[0]?.id ?? "";
+  const initialChapter =
+    initialChapterId &&
+    chapters.some(
+      (chapter) => chapter.id === initialChapterId && chapter.subjectId === initialSubject,
+    )
+      ? initialChapterId
+      : "";
   const [timer, setTimer] = useState<TimerDraft | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [now, setNow] = useState(() => Date.now());
-  const [subjectId, setSubjectId] = useState(subjects[0]?.id ?? "");
-  const [chapterId, setChapterId] = useState("");
+  const [subjectId, setSubjectId] = useState(initialSubject);
+  const [chapterId, setChapterId] = useState(initialChapter);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

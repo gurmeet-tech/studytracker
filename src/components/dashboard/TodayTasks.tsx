@@ -6,6 +6,7 @@ import { api } from "@/lib/client";
 import { formatDateKey } from "@/lib/dates";
 import type { Subject, Task } from "@/lib/types";
 import { useMutation } from "@/components/ui/useMutation";
+import { Icon } from "@/components/ui/Icon";
 import SpringCheck from "@/components/reactbits/SpringCheck";
 
 interface TodayTasksProps {
@@ -70,7 +71,7 @@ export function TodayTasks({ tasks, subjects, today }: TodayTasksProps) {
           <h2 className="card-title">Today&apos;s focus</h2>
           <p className="card-sub">Overdue and due-today tasks, highest priority first.</p>
         </div>
-        <Link href="/tasks" className="btn btn-secondary btn-sm">
+        <Link href="/tasks" className="btn btn-secondary btn-sm" prefetch={false}>
           All tasks
         </Link>
       </div>
@@ -84,10 +85,10 @@ export function TodayTasks({ tasks, subjects, today }: TodayTasksProps) {
             Pull a suggestion from your plan or add a task to keep the day intentional.
           </span>
           <div className="row center mt-sm" style={{ justifyContent: "center" }}>
-            <Link href="/plan" className="btn btn-primary btn-sm">
+            <Link href="/plan" className="btn btn-primary btn-sm" prefetch={false}>
               Open plan
             </Link>
-            <Link href="/tasks" className="btn btn-secondary btn-sm">
+            <Link href="/tasks" className="btn btn-secondary btn-sm" prefetch={false}>
               Add task
             </Link>
           </div>
@@ -99,6 +100,11 @@ export function TodayTasks({ tasks, subjects, today }: TodayTasksProps) {
             const completed = completedIds.has(task.id);
             const overdue = !completed && task.dueDate < today;
             const isBusy = busy && pendingId === task.id;
+            const focusHref = task.subjectId
+              ? `/timer?subject=${encodeURIComponent(task.subjectId)}${
+                  task.chapterId ? `&chapter=${encodeURIComponent(task.chapterId)}` : ""
+                }`
+              : "/timer";
             return (
               <div
                 key={task.id}
@@ -149,6 +155,15 @@ export function TodayTasks({ tasks, subjects, today }: TodayTasksProps) {
                     ) : null}
                   </div>
                 </div>
+                <Link
+                  href={focusHref}
+                  className="btn btn-secondary btn-sm"
+                  prefetch={false}
+                  aria-label={`Start a focus session for ${task.title}`}
+                >
+                  <Icon name="timer" size={14} />
+                  Focus
+                </Link>
               </div>
             );
           })}

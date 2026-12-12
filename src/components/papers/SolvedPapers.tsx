@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import type { SolvedCategory, SolvedQuestion } from "@/lib/solved-papers";
@@ -112,6 +112,7 @@ function MathText({ value, className = "" }: { value: string; className?: string
 export function SolvedPapers({ questions }: { questions: SolvedQuestion[] }) {
   const [activeFilter, setActiveFilter] = useState<FilterId>("all");
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [openIds, setOpenIds] = useState<Set<string>>(() => new Set(["q1"]));
   const mathRootRef = useRef<HTMLDivElement>(null);
 
@@ -126,7 +127,7 @@ export function SolvedPapers({ questions }: { questions: SolvedQuestion[] }) {
   );
 
   const visibleQuestions = useMemo(() => {
-    const search = query.trim().toLowerCase();
+    const search = deferredQuery.trim().toLowerCase();
     return questions.filter((question) => {
       if (activeFilter !== "all" && question.category !== activeFilter) return false;
       if (!search) return true;
@@ -135,15 +136,16 @@ export function SolvedPapers({ questions }: { questions: SolvedQuestion[] }) {
         .toLowerCase()
         .includes(search);
     });
-  }, [activeFilter, query, questions]);
+  }, [activeFilter, deferredQuery, questions]);
 
   useEffect(() => {
     let active = true;
     const timer = window.setTimeout(() => {
       loadMathJax()
         .then(() => {
-          if (!active || !mathRootRef.current) return;
-          return window.MathJax?.typesetPromise?.([mathRootRef.current]);
+          const bodies = mathRootRef.current?.querySelectorAll<HTMLElement>("[data-math-body]");
+          if (!active || !bodies?.length) return;
+          return window.MathJax?.typesetPromise?.(Array.from(bodies));
         })
         .catch((error) => {
           if (active) console.warn("[papers] MathJax could not be loaded.", error);
@@ -154,7 +156,7 @@ export function SolvedPapers({ questions }: { questions: SolvedQuestion[] }) {
       active = false;
       window.clearTimeout(timer);
     };
-  }, [activeFilter, openIds, query]);
+  }, [activeFilter, deferredQuery, openIds]);
 
   function toggleQuestion(id: string) {
     setOpenIds((current) => {
@@ -307,7 +309,7 @@ export function SolvedPapers({ questions }: { questions: SolvedQuestion[] }) {
               </button>
 
               {isOpen ? (
-                <div id={bodyId} className={styles.body}>
+                <div id={bodyId} className={styles.body} data-math-body="true">
                   <div className={styles.questionBlock}>
                     <span className={styles.blockLabel}>Question</span>
                     <MathText value={question.question} />

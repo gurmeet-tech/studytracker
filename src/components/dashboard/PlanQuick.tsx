@@ -35,7 +35,7 @@ export function PlanQuick({ suggestions }: PlanQuickProps) {
           <h2 className="card-title">Suggested next moves</h2>
           <p className="card-sub">Generated from your level, targets, exams and unfinished chapters.</p>
         </div>
-        <Link href="/plan" className="btn btn-secondary btn-sm">
+        <Link href="/plan" className="btn btn-secondary btn-sm" prefetch={false}>
           Full plan
         </Link>
       </div>

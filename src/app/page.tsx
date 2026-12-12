@@ -190,7 +190,7 @@ export default async function DashboardPage() {
                       <p className="mt-sm small muted">
                         Add an exam date to see a live countdown here.
                       </p>
-                      <Link href="/exams" className="btn btn-secondary btn-sm mt-sm">
+                      <Link prefetch={false} href="/exams" className="btn btn-secondary btn-sm mt-sm">
                         Add exam date
                       </Link>
                     </>
@@ -298,7 +298,7 @@ export default async function DashboardPage() {
                   <h2 className="card-title">Subject progress</h2>
                   <p className="card-sub">Syllabus completion and recorded time per subject.</p>
                 </div>
-                <Link href="/subjects" className="btn btn-secondary btn-sm">
+                <Link prefetch={false} href="/subjects" className="btn btn-secondary btn-sm">
                   Manage
                 </Link>
               </div>
@@ -306,7 +306,7 @@ export default async function DashboardPage() {
                 <div className="empty">
                   <strong>No subjects yet.</strong>
                   <span className="small">Add your first subject to begin tracking.</span>
-                  <Link href="/subjects" className="btn btn-primary btn-sm mt-sm">
+                  <Link prefetch={false} href="/subjects" className="btn btn-primary btn-sm mt-sm">
                     Add subject
                   </Link>
                 </div>
@@ -316,7 +316,7 @@ export default async function DashboardPage() {
                     .slice()
                     .sort((a, b) => b.progress - a.progress)
                     .map((item) => (
-                      <Link
+                      <Link prefetch={false}
                         key={item.subject.id}
                         href={`/subjects/${item.subject.id}`}
                         className="stack"
@@ -353,7 +353,7 @@ export default async function DashboardPage() {
                   <h2 className="card-title">Last 14 days</h2>
                   <p className="card-sub">Study minutes recorded each day.</p>
                 </div>
-                <Link href="/analytics" className="btn btn-secondary btn-sm">
+                <Link prefetch={false} href="/analytics" className="btn btn-secondary btn-sm">
                   Analytics
                 </Link>
               </div>
@@ -361,7 +361,7 @@ export default async function DashboardPage() {
                 <div className="empty">
                   <strong>No study data yet.</strong>
                   <span className="small">Start the timer or log a past session.</span>
-                  <Link href="/timer" className="btn btn-primary btn-sm mt-sm">
+                  <Link prefetch={false} href="/timer" className="btn btn-primary btn-sm mt-sm">
                     Start studying
                   </Link>
                 </div>
@@ -420,7 +420,7 @@ export default async function DashboardPage() {
                   <h2 className="card-title">Upcoming exams</h2>
                   <p className="card-sub">Nearest deadlines first.</p>
                 </div>
-                <Link href="/exams" className="btn btn-secondary btn-sm">
+                <Link prefetch={false} href="/exams" className="btn btn-secondary btn-sm">
                   Open
                 </Link>
               </div>
@@ -464,7 +464,7 @@ export default async function DashboardPage() {
                   <h2 className="card-title">Daily subject targets</h2>
                   <p className="card-sub">The minimums you set for yourself.</p>
                 </div>
-                <Link href="/settings" className="icon-btn" aria-label="Edit daily targets">
+                <Link prefetch={false} href="/settings" className="icon-btn" aria-label="Edit daily targets">
                   <Icon name="settings" size={15} />
                 </Link>
               </div>
@@ -555,7 +555,7 @@ export default async function DashboardPage() {
               <div className="card card-tight">
                 <div className="between">
                   <span className="small body-strong">Next chapter</span>
-                  <Link href="/plan" className="tiny" style={{ color: "var(--accent-blue)" }}>
+                  <Link prefetch={false} href="/plan" className="tiny" style={{ color: "var(--accent-blue)" }}>
                     Plan →
                   </Link>
                 </div>

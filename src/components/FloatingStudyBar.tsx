@@ -19,26 +19,33 @@ export function FloatingStudyBar() {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    const sync = () => setTimer(loadTimerDraft());
-    sync();
-    const interval = window.setInterval(() => {
+    const sync = () => {
+      setTimer(loadTimerDraft());
       setNow(Date.now());
-      sync();
-    }, 1000);
+    };
+    sync();
     const onStorage = (event: StorageEvent) => {
       if (event.key === "study-tracker.timer.v1") sync();
     };
     window.addEventListener("storage", onStorage);
-    return () => {
-      window.clearInterval(interval);
-      window.removeEventListener("storage", onStorage);
-    };
+    return () => window.removeEventListener("storage", onStorage);
   }, [pathname]);
+
+  useEffect(() => {
+    if (timer?.status !== "running") return;
+    const interval = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(interval);
+  }, [timer?.status]);
 
   if (pathname === "/setup" || pathname === "/timer") return null;
 
   return (
-    <div className="floating-bar" role="status" aria-live="polite">
+    <div
+      className="floating-bar"
+      aria-label={
+        timer ? `Focus session ${timer.status === "paused" ? "paused" : "running"}` : "No focus session running"
+      }
+    >
       {timer ? (
         <>
           <span className={`floating-dot${timer.status === "paused" ? " paused" : ""}`} aria-hidden="true" />
@@ -48,7 +55,7 @@ export function FloatingStudyBar() {
               {formatClock(elapsedMs(timer, now))}
             </span>
           </span>
-          <Link href="/timer" className="btn btn-secondary btn-sm">
+          <Link href="/timer" className="btn btn-secondary btn-sm" prefetch={false}>
             Resume
           </Link>
         </>
@@ -56,7 +63,7 @@ export function FloatingStudyBar() {
         <>
           <span className="floating-dot paused" aria-hidden="true" />
           <span className="small muted">No focus session running</span>
-          <Link href="/timer" className="btn btn-primary btn-sm">
+          <Link href="/timer" className="btn btn-primary btn-sm" prefetch={false}>
             Start timer
           </Link>
         </>

@@ -38,7 +38,7 @@ export function AppFooter() {
       <div className="container">
         <div className="footer-main">
           <div className="footer-intro">
-            <Link href="/" className="brand" aria-label="Tracko home">
+            <Link href="/" className="brand" prefetch={false} aria-label="Tracko home">
               <BrandMark />
               <span className="brand-word">Tracko</span>
             </Link>
@@ -53,7 +53,12 @@ export function AppFooter() {
               <div key={group.title} className="footer-group">
                 <span className="footer-heading">{group.title}</span>
                 {group.links.map((link) => (
-                  <Link key={link.href} href={link.href} className="footer-link">
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="footer-link"
+                    prefetch={false}
+                  >
                     {link.label}
                   </Link>
                 ))}
